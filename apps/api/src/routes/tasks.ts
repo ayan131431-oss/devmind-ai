@@ -78,3 +78,18 @@ tasksRouter.get('/:id', async (req: Request, res: Response) => {
 
   res.json(task);
 });
+
+tasksRouter.get('/:id/usage', async (req: Request, res: Response) => {
+  const orgId = req.header('x-organization-id');
+  if (!orgId) {
+    res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Missing x-organization-id header' } });
+    return;
+  }
+
+  const usages = await prisma.modelUsage.findMany({
+    where: { workflow: { taskId: String(req.params.id), organizationId: orgId } },
+    orderBy: { createdAt: 'asc' },
+  });
+
+  res.json({ usages });
+});

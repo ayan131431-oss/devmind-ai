@@ -1,6 +1,7 @@
 import express from 'express';
 import pino from 'pino';
 import { approvalsRouter } from './routes/approvals.js';
+import { authRouter } from './routes/auth.js';
 import { tasksRouter } from './routes/tasks.js';
 
 const logger = pino({ level: process.env.LOG_LEVEL ?? 'info' });
@@ -23,6 +24,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', service: 'devmind-api', timestamp: new Date().toISOString() });
 });
 
+app.use('/v1/auth', authRouter);
 app.use('/v1/tasks', tasksRouter);
 app.use('/v1/approvals', approvalsRouter);
 

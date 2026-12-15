@@ -38,6 +38,21 @@ export class WorkflowOrchestrator {
           status: 'completed',
         },
       });
+
+      const inputTokens = Math.ceil(JSON.stringify(step.action).length / 4);
+      const outputTokens = Math.ceil(step.observation.length / 4);
+      const costUsd = (inputTokens * 0.000001) + (outputTokens * 0.000002);
+
+      await prisma.modelUsage.create({
+        data: {
+          workflowId,
+          provider: 'router',
+          model: 'default',
+          inputTokens,
+          outputTokens,
+          costUsd,
+        },
+      });
     }
 
     if (!result.success) {
