@@ -1,0 +1,26 @@
+{
+  "name": "@devmind/api",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@devmind/agents": "*",
+    "@devmind/ai-providers": "*",
+    "@devmind/database": "*",
+    "@devmind/orchestrator": "*",
+    "@devmind/shared": "*",
+    "express": "^4.21.2",
+    "pino": "^9.6.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
